@@ -16,7 +16,7 @@ create-labels = "create_labels.cli:run"
 [dependency-groups]
 dev = [
     "pytest",
-    "pytest-bdd",
+    "pytest-bdd>=9.0.1",
     "ruff",
     "pyright",
     "ty",

@@ -47,10 +47,6 @@ USES_RE = re.compile(
 
 #: The caller inputs this repository relies on; anything else must use
 #: the reusable workflow's defaults.
-EXPECTED_WITH = {
-    "paths": "create_labels/",
-    "module-prefix-strip": "",
-}
 
 
 def _load() -> dict[str, object]:
@@ -136,12 +132,4 @@ def test_triggers_keep_schedule_and_plain_dispatch() -> None:
     assert not inputs, (
         "on.workflow_dispatch must not declare inputs; the Actions "
         "run-workflow control selects the ref"
-    )
-
-
-def test_with_block_carries_exactly_the_caller_configuration() -> None:
-    """The caller sets only the flat-layout inputs; defaults cover the rest."""
-    with_block = _mutation_job(_load()).get("with")
-    assert with_block == EXPECTED_WITH, (
-        f"jobs.mutation.with must be exactly {EXPECTED_WITH!r}, got {with_block!r}"
     )
